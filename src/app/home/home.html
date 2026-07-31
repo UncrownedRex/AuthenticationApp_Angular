@@ -1,0 +1,60 @@
+<div class="home-page">
+  <header class="home-header">
+    <h1>Panel principal</h1>
+    <button type="button" class="btn-logout" (click)="onLogout()">Cerrar sesión</button>
+  </header>
+
+  <main class="home-content">
+    @if (loading()) {
+      <div class="card">
+        <p>Cargando información del usuario...</p>
+      </div>
+    }
+
+    @if (!loading() && errorMessage()) {
+      <div class="card">
+        <div class="alert alert-error">{{ errorMessage() }}</div>
+        <button type="button" class="btn-secondary" (click)="loadUser()">Reintentar</button>
+      </div>
+    }
+
+    @if (!loading() && user()) {
+      <div class="card">
+        <h2>Bienvenido, {{ user()!.nombre }}</h2>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Nombre</span>
+            <span class="info-value">{{ user()!.nombre }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Correo</span>
+            <span class="info-value">{{ user()!.email }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">ID</span>
+            <span class="info-value info-id">{{ user()!.id }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Roles</span>
+            <span class="info-value">
+              @for (role of user()!.roles; track role) {
+                <span class="badge">{{ role }}</span>
+              } @empty {
+                <span class="info-empty">Sin roles asignados</span>
+              }
+            </span>
+          </div>
+        </div>
+
+        <div class="token-box">
+          <span class="info-label">Token JWT</span>
+          <code class="token-value">{{ token() }}</code>
+        </div>
+      </div>
+    }
+  </main>
+</div>

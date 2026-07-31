@@ -1,0 +1,119 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Bienvenido</h1>
+      <p>Inicia sesión o crea una cuenta para continuar</p>
+    </div>
+
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab"
+        [class.active]="mode() === 'login'"
+        (click)="switchMode('login')">
+        Iniciar sesión
+      </button>
+      <button
+        type="button"
+        class="tab"
+        [class.active]="mode() === 'register'"
+        (click)="switchMode('register')">
+        Registrarse
+      </button>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error">{{ errorMessage() }}</div>
+    }
+    @if (successMessage()) {
+      <div class="alert alert-success">{{ successMessage() }}</div>
+    }
+
+    <!-- FORMULARIO LOGIN -->
+    @if (mode() === 'login') {
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+        <div class="field">
+          <label for="login-email">Correo electrónico</label>
+          <input
+            id="login-email"
+            type="email"
+            formControlName="email"
+            placeholder="tucorreo@ejemplo.com"
+            autocomplete="email" />
+          @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+            <span class="field-error">Ingresa un correo válido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="login-password">Contraseña</label>
+          <input
+            id="login-password"
+            type="password"
+            formControlName="password"
+            placeholder="••••••••"
+            autocomplete="current-password" />
+          @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+            <span class="field-error">La contraseña es requerida.</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="loading()">
+          {{ loading() ? 'Ingresando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+    }
+
+    <!-- FORMULARIO REGISTRO -->
+    @if (mode() === 'register') {
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-form">
+        <div class="field">
+          <label for="reg-nombre">Nombre completo</label>
+          <input
+            id="reg-nombre"
+            type="text"
+            formControlName="nombreCompleto"
+            placeholder="Juan Pérez"
+            autocomplete="name" />
+          @if (registerForm.controls.nombreCompleto.touched && registerForm.controls.nombreCompleto.invalid) {
+            <span class="field-error">El nombre es requerido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Correo electrónico</label>
+          <input
+            id="reg-email"
+            type="email"
+            formControlName="email"
+            placeholder="tucorreo@ejemplo.com"
+            autocomplete="email" />
+          @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+            <span class="field-error">Ingresa un correo válido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="reg-password">Contraseña</label>
+          <input
+            id="reg-password"
+            type="password"
+            formControlName="password"
+            placeholder="Mínimo 8 caracteres"
+            autocomplete="new-password" />
+          @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+            <span class="field-error">Mínimo 8 caracteres.</span>
+          }
+        </div>
+
+        <p class="hint">
+          Debe incluir mayúscula, minúscula, número y carácter especial.
+        </p>
+
+        <button type="submit" class="btn-primary" [disabled]="loading()">
+          {{ loading() ? 'Registrando...' : 'Crear cuenta' }}
+        </button>
+      </form>
+    }
+  </div>
+</div>
